@@ -75,6 +75,17 @@
       }
       if (canvas) canvas.addEventListener('contextmenu', (e) => e.preventDefault());
       const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":12917608,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      const buildId = "5a72752192522ccb";
+      const originalExecutable = config.executable;
+      config.executable = `${originalExecutable}-${buildId}`;
+      for (const extension of ['wasm', 'pck']) {
+        const oldName = `${originalExecutable}.${extension}`;
+        const newName = `${config.executable}.${extension}`;
+        if (config.fileSizes && config.fileSizes[oldName] !== undefined) {
+          config.fileSizes[newName] = config.fileSizes[oldName];
+          delete config.fileSizes[oldName];
+        }
+      }
       const threads = false;
       const loading = document.getElementById('loading');
       const status = document.getElementById('loading-status');
@@ -163,7 +174,7 @@
         }
       };
       const script = document.createElement('script');
-      script.src = 'index.js';
+      script.src = 'index.js?v=5a72752192522ccb';
       script.addEventListener('load', start, { once: true });
       script.addEventListener('error', () => fail(new Error('Engine script could not be loaded')), { once: true });
       document.head.appendChild(script);
