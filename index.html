@@ -74,8 +74,8 @@
         window.visualViewport.addEventListener('scroll', syncSafeInsets);
       }
       if (canvas) canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":12934120,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-      const buildId = "3c391267a04b5f98";
+      const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":12935560,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+      const buildId = "095b536db8b5af1c";
       const originalExecutable = config.executable;
       config.executable = `${originalExecutable}-${buildId}`;
       for (const extension of ['wasm', 'pck']) {
@@ -174,7 +174,7 @@
         }
       };
       const script = document.createElement('script');
-      script.src = 'index.js?v=3c391267a04b5f98';
+      script.src = 'index.js?v=095b536db8b5af1c';
       script.addEventListener('load', start, { once: true });
       script.addEventListener('error', () => fail(new Error('Engine script could not be loaded')), { once: true });
       document.head.appendChild(script);
